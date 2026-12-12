@@ -116,7 +116,7 @@ On the hosted patched site, `127.0.0.1; cat desk.txt` and the other injection in
 | `localhost` | Up, with the ping reply. |
 | `no-such-host.club` | Down, "Name or service not known". |
 | Empty host | Still shows "Host is required." |
-| Home page, recent , `/health` | All still load. |
+| Home page, recent checks, `/health` | All still load. |
 
 ## Summary
 
@@ -126,7 +126,7 @@ The command injection in Reach has been patched. The host is now checked and pas
 - No shell is used to run ping
 - Only hostname and IP characters are accepted
 - Hosts can't start with a dash, so ping options can't be added
-- Normal up/down  still work
+- Normal up/down checks still work
 
 **Other issues noticed (not patched):**
 - `desk.txt` (with the release code) is copied into the Docker image with the rest of the repo. It isn't served by the website, but it shouldn't be in the app folder at all.

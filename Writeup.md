@@ -6,7 +6,7 @@
 
 **Impact:** Anyone using the form can run their own commands on the server. For example, `127.0.0.1; cat desk.txt` prints the hidden desk note with release code `REACH-7741`, and `127.0.0.1; whoami` shows the server runs the app as `root`.
 
-**Live Demo:** ADD_YOUR_HOSTED_URL_HERE
+**Live Demo:** https://reach-patched.onrender.com
 
 ## Steps to reproduce:
 
@@ -102,9 +102,9 @@ Type these in the **Host** box.
 
 ## Hosted testing
 
-ADD_NOTES_FROM_TESTING_THE_HOSTED_SITE_HERE
+On the hosted patched site, `127.0.0.1; cat desk.txt` and the other injection inputs are rejected with "Enter just a hostname or IP address.", so the desk note is never shown. Render doesn't allow `ping` to run, so normal tests don't work on the hosted site; they work when run locally.
 
-## Normal functionality checks:
+## Normal functionality tests:
 
 | Test | Actual result |
 |---|---|
@@ -116,7 +116,7 @@ ADD_NOTES_FROM_TESTING_THE_HOSTED_SITE_HERE
 | `localhost` | Up, with the ping reply. |
 | `no-such-host.club` | Down, "Name or service not known". |
 | Empty host | Still shows "Host is required." |
-| Home page, recent checks, `/health` | All still load. |
+| Home page, recent , `/health` | All still load. |
 
 ## Summary
 
@@ -126,7 +126,7 @@ The command injection in Reach has been patched. The host is now checked and pas
 - No shell is used to run ping
 - Only hostname and IP characters are accepted
 - Hosts can't start with a dash, so ping options can't be added
-- Normal up/down checks still work
+- Normal up/down  still work
 
 **Other issues noticed (not patched):**
 - `desk.txt` (with the release code) is copied into the Docker image with the rest of the repo. It isn't served by the website, but it shouldn't be in the app folder at all.
